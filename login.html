@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Micro Social</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="auth">
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <div class="auth-wrap">
+    <div class="auth-card glass">
+      <h2>Log in</h2>
+      <input id="li_username" placeholder="username" />
+      <input id="li_password" type="password" placeholder="password" />
+      <div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between">
+        <button id="toSignup" class="btn ghost">Create account</button>
+        <button id="loginBtn" class="btn">Login</button>
+      </div>
+      <p id="loginMsg" class="muted small" style="margin-top:8px"></p>
+    </div>
+  </div>
+
+  <div id="toastRoot"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    if (getLoggedInUser()) location.href = 'index.html';
+    document.getElementById('toSignup').onclick = ()=> location.href='signup.html';
+    document.getElementById('loginBtn').onclick = ()=>{
+      const u = document.getElementById('li_username').value.trim().toLowerCase();
+      const p = document.getElementById('li_password').value;
+      const users = getUsers();
+      const user = users.find(x=> x.username === u);
+      if (!user) { document.getElementById('loginMsg').textContent = 'username not found'; return; }
+      if (user.password !== p) { document.getElementById('loginMsg').textContent = 'incorrect password'; return; }
+      setLoggedInUser(u);
+      showToast('Welcome back, ' + (user.display || u));
+      setTimeout(()=> location.href='index.html', 400);
+    };
+  </script>
+</body>
+</html>

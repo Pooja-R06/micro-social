@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up — Micro Social</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="auth">
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <div class="auth-wrap">
+    <div class="auth-card glass">
+      <h2>Create account</h2>
+      <input id="su_username" placeholder="username (lowercase, no spaces)" />
+      <input id="su_display" placeholder="display name (optional)" />
+      <input id="su_avatar" placeholder="avatar emoji (e.g. 😺)" value="🙂" />
+      <input id="su_password" type="password" placeholder="password" />
+      <div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between">
+        <button id="toLogin" class="btn ghost">Already have account</button>
+        <button id="signupBtn" class="btn">Sign up</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastRoot"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    // redirect to home if already logged in
+    if (getLoggedInUser()) location.href = 'index.html';
+
+    document.getElementById('toLogin').onclick = () => location.href = 'login.html';
+
+    document.getElementById('signupBtn').addEventListener('click', () => {
+      const u = document.getElementById('su_username').value.trim().toLowerCase();
+      const d = document.getElementById('su_display').value.trim() || u;
+      const a = document.getElementById('su_avatar').value.trim() || '🙂';
+      const p = document.getElementById('su_password').value;
+      if (!u || !p) return showToast('username & password required', 1800);
+      if (/\s/.test(u)) return showToast('no spaces in username', 1600);
+      const users = getUsers();
+      if (users.find(x => x.username === u)) return showToast('username taken', 1600);
+      users.push({ username: u, display: d, avatar: a, password: p, bio: '', posts: [], followers: [], following: [] });
+      saveUsers(users);
+      setLoggedInUser(u);
+      showToast('Welcome, ' + d + '!');
+      setTimeout(()=> location.href='index.html', 700);
+    });
+  </script>
+</body>
+</html>

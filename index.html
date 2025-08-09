@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Micro Social — Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="index">
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-wrap">
+    <header class="appbar glass">
+      <div class="brand">
+        <div class="logo">µS</div>
+        <div class="brand-text">Micro Social</div>
+      </div>
+
+      <div class="search">
+        <input id="searchInput" placeholder="Search users... (type username and press Enter)" aria-label="Search users" />
+      </div>
+
+      <div class="controls">
+        <button id="myProfileBtn" class="btn ghost">My Profile</button>
+        <button id="logoutBtn" class="btn ghost">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <aside class="sidebar glass card" id="leftSidebar">
+        <div id="meCompact" class="profile-compact"></div>
+        <hr />
+        <div class="section-title">Suggestions</div>
+        <div id="suggestions"></div>
+      </aside>
+
+      <section class="feed" id="feedMain">
+        <div class="card composer glass" id="composerCard">
+          <div class="composer-top">
+            <div class="avatar" id="composerAvatar">🙂</div>
+            <textarea id="postText" placeholder="Share something lovely..." maxlength="800" aria-label="Create post"></textarea>
+          </div>
+          <div class="composer-bottom">
+            <div class="muted small">Use emoji — keep it kind</div>
+            <div>
+              <button id="postBtn" class="btn">Post</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="feedList"></div>
+      </section>
+
+      <aside class="rightcol glass card" id="rightSidebar">
+        <div class="section-title">Notifications</div>
+        <div id="activityList" class="muted small">No notifications</div>
+        <hr />
+        <div class="section-title">Trending</div>
+        <div class="muted small">#design #ux #frontend</div>
+      </aside>
+    </main>
+
+    <footer class="muted small">Micro Social • Frontend demo</footer>
+  </div>
+
+  <!-- Toast root -->
+  <div id="toastRoot" aria-live="polite"></div>
+
+  <!-- scripts (order matters) -->
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Micro Social — Profile</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="profile">
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-wrap">
+    <header class="appbar glass">
+      <button id="backBtn" class="btn ghost">← Back</button>
+      <div class="brand-text">Profile</div>
+      <button id="logoutBtn" class="btn ghost">Logout</button>
+    </header>
+
+    <main class="container single-col">
+      <section class="profile card glass" id="profileCard">
+        <div class="profile-top">
+          <div class="avatar large" id="profileAvatar">🙂</div>
+          <div class="profile-meta">
+            <div class="profile-name" id="profileName">@unknown</div>
+            <div class="muted" id="profileBio">—</div>
+            <div class="profile-stats">
+              <div><strong id="postCount">0</strong><div class="muted small">Posts</div></div>
+              <div><strong id="followerCount">0</strong><div class="muted small">Followers</div></div>
+              <div><strong id="followingCount">0</strong><div class="muted small">Following</div></div>
+            </div>
+            <div id="profileActions" style="margin-top:10px"></div>
+          </div>
+        </div>
+
+        <hr />
+
+        <div id="profilePosts" class="posts-grid"></div>
+      </section>
+    </main>
+
+    <footer class="muted small">Micro Social — Profile</footer>
+  </div>
+
+  <div id="toastRoot"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
